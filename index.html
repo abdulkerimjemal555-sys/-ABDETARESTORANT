@@ -1,0 +1,1300 @@
+<!DOCTYPE html>
+<html lang="am">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ABDETA Restaurant</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+    body {
+      margin: 0;
+      background-color: #f7f5ee;
+      color: #1f2924;
+    }
+    header, footer {
+      background-color: #16422d;
+      color: #ffffff;
+      padding: 16px;
+      text-align: center;
+    }
+    header p, footer p {
+      margin: 4px 0 0;
+      font-size: 14px;
+      opacity: 0.9;
+    }
+    .lang-bar {
+      margin-top: 10px;
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+    }
+    .lang-btn {
+      background-color: #ffffff;
+      color: #16422d;
+      border: 1px solid #ffffff;
+      padding: 6px 12px;
+      font-size: 13px;
+      font-weight: bold;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    .lang-btn.active {
+      background-color: #f2b705;
+      color: #14211a;
+      border-color: #f2b705;
+    }
+    .container {
+      max-width: 720px;
+      margin: 20px auto;
+      padding: 0 16px;
+    }
+    .card {
+      background: #ffffff;
+      border-radius: 8px;
+      padding: 16px;
+      margin-bottom: 20px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+    }
+    h2, h3 {
+      margin-top: 0;
+    }
+    .menu-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid #eee;
+    }
+    .menu-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: bold;
+      flex: 1;
+    }
+    .food-thumb {
+      width: 64px;
+      height: 64px;
+      object-fit: cover;
+      border-radius: 8px;
+      border: 1px solid #e4e7ec;
+      background-color: #f2f4f7;
+      flex-shrink: 0;
+    }
+    .admin-thumb {
+      width: 52px;
+      height: 52px;
+      object-fit: cover;
+      border-radius: 6px;
+      border: 1px solid #e4e7ec;
+      background-color: #f2f4f7;
+      flex-shrink: 0;
+    }
+    .form-group {
+      margin-bottom: 12px;
+    }
+    .form-group label {
+      display: block;
+      font-weight: bold;
+      margin-bottom: 4px;
+      font-size: 14px;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    @media (max-width: 520px) {
+      .grid-2 {
+        grid-template-columns: 1fr;
+      }
+    }
+    input[type="text"],
+    input[type="tel"],
+    input[type="number"],
+    input[type="password"],
+    input[type="file"],
+    select {
+      padding: 8px 10px;
+      font-size: 15px;
+      border: 1px solid #bbb;
+      border-radius: 4px;
+      width: 100%;
+      background-color: #fff;
+    }
+    input[type="number"].qty-input {
+      width: 72px;
+      flex-shrink: 0;
+    }
+    .pin-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      max-width: 340px;
+    }
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 12px;
+    }
+    button {
+      background-color: #16422d;
+      color: #ffffff;
+      border: none;
+      padding: 10px 16px;
+      font-size: 15px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #1e593d;
+    }
+    button.secondary {
+      background-color: #b42318;
+    }
+    button.secondary:hover {
+      background-color: #911c13;
+    }
+    button.muted {
+      background-color: #475467;
+    }
+    button.muted:hover {
+      background-color: #344054;
+    }
+    button.edit-btn {
+      background-color: #0b5ed7;
+    }
+    button.edit-btn:hover {
+      background-color: #094db1;
+    }
+    button.small-btn {
+      padding: 6px 10px;
+      font-size: 13px;
+    }
+    .total-text {
+      font-size: 20px;
+      font-weight: bold;
+      margin: 14px 0;
+    }
+    .status-badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 4px;
+      background-color: #e6f0eb;
+      color: #16422d;
+      font-weight: bold;
+      margin-top: 10px;
+    }
+    .order-list {
+      margin: 8px 0;
+      padding-left: 18px;
+    }
+    .customer-meta {
+      background: #f3f6f4;
+      padding: 10px;
+      border-radius: 6px;
+      margin-top: 8px;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+    .history-item, .admin-menu-row {
+      border: 1px solid #e4e7ec;
+      border-radius: 6px;
+      padding: 12px;
+      margin-bottom: 10px;
+      background-color: #fcfcfd;
+    }
+    .history-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 6px;
+    }
+    .admin-menu-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .admin-menu-info {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex: 1;
+    }
+    .edit-box {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px dashed #d0d5dd;
+    }
+    .error-msg {
+      color: #b42318;
+      font-size: 14px;
+      margin-top: 6px;
+    }
+    .hidden {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h2 data-i18n="brandTitle">ABDETA Restaurant</h2>
+    <p data-i18n="brandSubtitle">Online Menu & Order Management</p>
+    <div class="lang-bar">
+      <button type="button" class="lang-btn active" id="langAmBtn">አማርኛ</button>
+      <button type="button" class="lang-btn" id="langEnBtn">English</button>
+    </div>
+  </header>
+
+  <div class="container">
+    <!-- Menu & Customer Info Section -->
+    <section class="card">
+      <h2 data-i18n="menuHeading">Menu</h2>
+      <div id="menuListContainer"></div>
+
+      <div class="total-text" id="liveTotal">Total: 0 Birr</div>
+
+      <h3 data-i18n="customerHeading">Customer Details</h3>
+      <div class="form-group">
+        <label for="customerName" data-i18n="nameLabel">Full Name</label>
+        <input type="text" id="customerName" />
+      </div>
+
+      <div class="form-group">
+        <label for="customerPhone" data-i18n="phoneLabel">Phone Number</label>
+        <input type="tel" id="customerPhone" />
+      </div>
+
+      <div class="form-group">
+        <label for="customerAddress" data-i18n="addressLabel">Delivery Address / Table No.</label>
+        <input type="text" id="customerAddress" />
+      </div>
+
+      <div class="btn-row">
+        <button type="button" id="confirmOrderBtn" data-i18n="confirmOrderBtn">Confirm My Order</button>
+        <button type="button" id="whatsappBtn" data-i18n="whatsappBtn">Order via WhatsApp</button>
+      </div>
+    </section>
+
+    <!-- Order Confirmation Section -->
+    <section class="card">
+      <h2 data-i18n="confirmationHeading">ABDETA - Order Confirmation</h2>
+      <div id="confirmationDetails">Your order details will appear here.</div>
+    </section>
+
+    <!-- Admin PIN Lock & Dashboard Section -->
+    <section class="card">
+      <h2 data-i18n="adminHeading">ABDETA Admin Dashboard</h2>
+
+      <div id="adminLockBox">
+        <p id="pinPromptText"></p>
+        <div class="pin-row">
+          <input type="password" id="adminPinInput" maxlength="8" />
+          <button type="button" id="unlockAdminBtn" data-i18n="unlockBtn">Unlock</button>
+        </div>
+        <div id="pinError" class="error-msg"></div>
+      </div>
+
+      <div id="adminPanel" class="hidden">
+        <div class="btn-row" style="margin-top: 0; margin-bottom: 14px;">
+          <button type="button" class="muted" id="lockAdminBtn" data-i18n="lockBtn">Lock Admin</button>
+          <button type="button" class="secondary" id="clearHistoryBtn" data-i18n="clearHistoryBtn">Clear All History</button>
+          <button type="button" class="muted" id="resetMenuBtn" data-i18n="resetMenuBtn">Reset Default Menu</button>
+        </div>
+
+        <h3 data-i18n="manageMenuHeading">Manage Menu Items</h3>
+        <div class="grid-2">
+          <div class="form-group">
+            <label for="newItemNameEn" data-i18n="newItemNameEnLabel">Item Name (English)</label>
+            <input type="text" id="newItemNameEn" placeholder="e.g. Doro Wot" />
+          </div>
+          <div class="form-group">
+            <label for="newItemNameAm" data-i18n="newItemNameAmLabel">Item Name (Amharic)</label>
+            <input type="text" id="newItemNameAm" placeholder="ለምሳሌ፦ ዶሮ ወጥ" />
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="form-group">
+            <label for="newItemPrice" data-i18n="newItemPriceLabel">Price (Birr)</label>
+            <input type="number" id="newItemPrice" min="1" placeholder="250" />
+          </div>
+          <div class="form-group">
+            <label for="newItemPhotoFile" data-i18n="photoFileLabel">Photo from Phone (Gallery/Camera)</label>
+            <input type="file" id="newItemPhotoFile" accept="image/*" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="newItemPhotoUrl" data-i18n="photoUrlLabel">Or Photo Link (URL - Optional)</label>
+          <input type="text" id="newItemPhotoUrl" placeholder="https://..." />
+        </div>
+
+        <button type="button" id="addMenuItemBtn" data-i18n="addMenuItemBtn">Add Menu Item</button>
+
+        <div id="adminMenuList" style="margin-top: 14px;"></div>
+
+        <hr style="margin: 20px 0; border: none; border-top: 1px solid #e4e7ec;" />
+
+        <div><strong data-i18n="currentOrderLabel">Current Selected Order:</strong></div>
+        <div id="adminCurrentOrder">No order yet.</div>
+
+        <div class="total-text" id="adminTotal">Total: 0 Birr</div>
+
+        <label for="orderStatusSelect"><strong data-i18n="orderStatusLabel">Current Order Status:</strong></label><br /><br />
+        <select id="orderStatusSelect">
+          <option value="Pending">Pending</option>
+          <option value="Preparing">Preparing</option>
+          <option value="Out for Delivery">Out for Delivery</option>
+          <option value="Completed">Completed</option>
+          <option value="Cancelled">Cancelled</option>
+        </select>
+
+        <div>
+          <span class="status-badge" id="statusDisplay">Status: Pending</span>
+        </div>
+
+        <hr style="margin: 20px 0; border: none; border-top: 1px solid #e4e7ec;" />
+
+        <h3 data-i18n="historyHeading">Order History</h3>
+        <div id="orderHistoryList">No orders in history yet.</div>
+      </div>
+    </section>
+  </div>
+
+  <footer>
+    <div data-i18n="brandTitle">ABDETA Restaurant</div>
+    <p data-i18n="footerThanks">Thank you for visiting us!</p>
+  </footer>
+
+  <script>
+    const WHATSAPP_NUMBER = "251900000000"; // Replace with ABDETA Restaurant WhatsApp number
+    const ADMIN_PIN = "1234"; // Change this PIN as needed
+
+    const ORDERS_STORAGE_KEY = "abdeta_orders_history_v3";
+    const MENU_STORAGE_KEY = "abdeta_menu_items_v3";
+    const LANG_STORAGE_KEY = "abdeta_lang_v3";
+    const ADMIN_UNLOCKED_KEY = "abdeta_admin_unlocked_v3";
+
+    function createPlaceholderPhoto(labelText, bgColor) {
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="160" height="160" viewBox="0 0 160 160">
+        <rect width="160" height="160" rx="14" fill="${bgColor}"/>
+        <circle cx="80" cy="64" r="24" fill="#ffffff" fill-opacity="0.28"/>
+        <text x="80" y="116" text-anchor="middle" fill="#ffffff" font-family="Arial, sans-serif" font-size="16" font-weight="bold">${labelText}</text>
+      </svg>`;
+      return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
+    }
+
+    const DEFAULT_MENU = [
+      {
+        id: "m1",
+        nameEn: "Chicken Pizza",
+        nameAm: "ዶሮ ፒዛ",
+        price: 200,
+        photo: createPlaceholderPhoto("PIZZA", "#b42318")
+      },
+      {
+        id: "m2",
+        nameEn: "Tagliatelle Pasta",
+        nameAm: "ታግሊያቴሌ ፓስታ",
+        price: 180,
+        photo: createPlaceholderPhoto("PASTA", "#b54708")
+      },
+      {
+        id: "m3",
+        nameEn: "Special Burger",
+        nameAm: "ስፔሻል በርገር",
+        price: 220,
+        photo: createPlaceholderPhoto("BURGER", "#16422d")
+      },
+      {
+        id: "m4",
+        nameEn: "Kitfo Special",
+        nameAm: "ስፔሻል ክትፎ",
+        price: 350,
+        photo: createPlaceholderPhoto("KITFO", "#7a271a")
+      },
+      {
+        id: "m5",
+        nameEn: "Fresh Fruit Juice",
+        nameAm: "የፍራፍሬ ጭማቂ",
+        price: 90,
+        photo: createPlaceholderPhoto("JUICE", "#0b5ed7")
+      }
+    ];
+
+    const I18N = {
+      am: {
+        brandTitle: "አብዴታ ሬስቶራንት (ABDETA Restaurant)",
+        brandSubtitle: "የመስመር ላይ ምናሌ እና የትዕዛዝ አስተዳደር",
+        menuHeading: "ምናሌ",
+        birr: "ብር",
+        totalPrefix: "ድምር፦",
+        customerHeading: "የደንበኛ መረጃ",
+        nameLabel: "ሙሉ ስም",
+        namePlaceholder: "ለምሳሌ፦ አበበ ከበደ",
+        phoneLabel: "ስልክ ቁጥር",
+        phonePlaceholder: "ለምሳሌ፦ 0911223344",
+        addressLabel: "የመላኪያ አድራሻ / የጠረጴዛ ቁጥር",
+        addressPlaceholder: "ለምሳሌ፦ ቦሌ፣ ኤድና ሞል አካባቢ / ጠረጴዛ 4",
+        confirmOrderBtn: "ትዕዛዜን አረጋግጥ",
+        whatsappBtn: "በዋትስአፕ (WhatsApp) ይዘዙ",
+        confirmationHeading: "አብዴታ - የትዕዛዝ ማረጋገጫ",
+        emptyConfirmation: "የትዕዛዝዎ ዝርዝር እዚህ ይታያል።",
+        confirmedTotalPrefix: "የተረጋገጠ ድምር፦",
+        adminHeading: "የአብዴታ አስተዳዳሪ ዳሽቦርድ",
+        pinPrompt: "ንቁ ትዕዛዞችን ለማየት፣ ሁኔታ ለመቀየር፣ የትዕዛዝ ታሪክ እና ምናሌ ለማስተዳደር የአስተዳዳሪ PIN ያስገቡ (ነባሪ PIN: 1234)።",
+        pinPlaceholder: "PIN ያስገቡ",
+        unlockBtn: "ክፈት",
+        lockBtn: "ዳሽቦርድ ቁልፍ",
+        clearHistoryBtn: "ታሪክ አጽዳ",
+        resetMenuBtn: "መደበኛ ምናሌ መልስ",
+        manageMenuHeading: "የምናሌ ምግቦችን ያስተዳድሩ",
+        newItemNameEnLabel: "የምግብ ስም (በእንግሊዝኛ)",
+        newItemNameAmLabel: "የምግብ ስም (በአማርኛ)",
+        newItemPriceLabel: "ዋጋ (ብር)",
+        photoFileLabel: "ፎቶ ከስልክ ይምረጡ (Gallery/Camera)",
+        photoUrlLabel: "ወይም የፎቶ ሊንክ (URL - አማራጭ)",
+        addMenuItemBtn: "ምግብ ጨምር",
+        editItemBtn: "አርም",
+        saveEditBtn: "ለውጥ አስቀምጥ",
+        cancelEditBtn: "ሰርዝ",
+        deleteItemBtn: "አስወግድ",
+        currentOrderLabel: "አሁን የተመረጠ ትዕዛዝ፦",
+        noOrderYet: "እስካሁን ትዕዛዝ የለም።",
+        orderStatusLabel: "የትዕዛዝ ሁኔታ፦",
+        statusPrefix: "ሁኔታ፦",
+        historyHeading: "የትዕዛዝ ታሪክ",
+        noHistoryYet: "እስካሁን በታሪክ ውስጥ የተመዘገበ ትዕዛዝ የለም።",
+        manageThisOrderBtn: "ይህን ትዕዛዝ አስተዳድር",
+        footerThanks: "ስለጎበኙን እናመሰግናለን!",
+        wrongPin: "የተሳሳተ PIN ነው። እባክዎ እንደገና ይሞክሩ።",
+        alertSelectItem: "እባክዎ መጀመሪያ ቢያንስ አንድ ምግብ ይምረጡ።",
+        alertCustomerInfo: "እባክዎ የደንበኛውን ስም እና ስልክ ቁጥር ያስገቡ።",
+        alertValidItem: "እባክዎ የምግብ ስም እና ትክክለኛ ዋጋ ያስገቡ።",
+        orderIdLabel: "የትዕዛዝ መለያ",
+        customerLabel: "ደንበኛ",
+        phoneShortLabel: "ስልክ",
+        addressShortLabel: "አድራሻ/ጠረጴዛ",
+        timeLabel: "ሰዓት",
+        notProvided: "አልተሰጠም",
+        itemsLabel: "ምግቦች",
+        statuses: {
+          Pending: "በመጠባበቅ ላይ (Pending)",
+          Preparing: "በመዘጋጀት ላይ (Preparing)",
+          "Out for Delivery": "ለማድረስ ወጥቷል (Out for Delivery)",
+          Completed: "ተጠናቋል (Completed)",
+          Cancelled: "ተሰርዟል (Cancelled)"
+        }
+      },
+      en: {
+        brandTitle: "ABDETA Restaurant",
+        brandSubtitle: "Online Menu & Order Management",
+        menuHeading: "Menu",
+        birr: "Birr",
+        totalPrefix: "Total:",
+        customerHeading: "Customer Details",
+        nameLabel: "Full Name",
+        namePlaceholder: "e.g. Abebe Kebede",
+        phoneLabel: "Phone Number",
+        phonePlaceholder: "e.g. 0911223344",
+        addressLabel: "Delivery Address / Table No.",
+        addressPlaceholder: "e.g. Bole, near Edna Mall / Table 4",
+        confirmOrderBtn: "Confirm My Order",
+        whatsappBtn: "Order via WhatsApp",
+        confirmationHeading: "ABDETA - Order Confirmation",
+        emptyConfirmation: "Your order details will appear here.",
+        confirmedTotalPrefix: "Confirmed Total:",
+        adminHeading: "ABDETA Admin Dashboard",
+        pinPrompt: "Enter Admin PIN to view active orders, update status, and see order history (Default PIN: 1234).",
+        pinPlaceholder: "Enter PIN",
+        unlockBtn: "Unlock",
+        lockBtn: "Lock Admin",
+        clearHistoryBtn: "Clear All History",
+        resetMenuBtn: "Reset Default Menu",
+        manageMenuHeading: "Manage Menu Items",
+        newItemNameEnLabel: "Item Name (English)",
+        newItemNameAmLabel: "Item Name (Amharic)",
+        newItemPriceLabel: "Price (Birr)",
+        photoFileLabel: "Photo from Phone (Gallery/Camera)",
+        photoUrlLabel: "Or Photo Link (URL - Optional)",
+        addMenuItemBtn: "Add Menu Item",
+        editItemBtn: "Edit",
+        saveEditBtn: "Save Changes",
+        cancelEditBtn: "Cancel",
+        deleteItemBtn: "Remove",
+        currentOrderLabel: "Current Selected Order:",
+        noOrderYet: "No order yet.",
+        orderStatusLabel: "Current Order Status:",
+        statusPrefix: "Status:",
+        historyHeading: "Order History",
+        noHistoryYet: "No orders in history yet.",
+        manageThisOrderBtn: "Manage This Order",
+        footerThanks: "Thank you for visiting us!",
+        wrongPin: "Incorrect PIN. Please try again.",
+        alertSelectItem: "Please select at least one menu item first.",
+        alertCustomerInfo: "Please enter customer name and phone number.",
+        alertValidItem: "Please enter an item name and a valid price.",
+        orderIdLabel: "Order ID",
+        customerLabel: "Customer",
+        phoneShortLabel: "Phone",
+        addressShortLabel: "Address / Table",
+        timeLabel: "Time",
+        notProvided: "Not provided",
+        itemsLabel: "Items",
+        statuses: {
+          Pending: "Pending",
+          Preparing: "Preparing",
+          "Out for Delivery": "Out for Delivery",
+          Completed: "Completed",
+          Cancelled: "Cancelled"
+        }
+      }
+    };
+
+    let currentLang = localStorage.getItem(LANG_STORAGE_KEY) === "en" ? "en" : "am";
+    let menuItems = [];
+    let orders = [];
+    let activeOrderId = null;
+    let editingItemId = null;
+
+    const draftSelections = {};
+
+    const menuListContainer = document.getElementById("menuListContainer");
+    const liveTotalEl = document.getElementById("liveTotal");
+    const customerNameInput = document.getElementById("customerName");
+    const customerPhoneInput = document.getElementById("customerPhone");
+    const customerAddressInput = document.getElementById("customerAddress");
+
+    const confirmOrderBtn = document.getElementById("confirmOrderBtn");
+    const whatsappBtn = document.getElementById("whatsappBtn");
+    const confirmationDetailsEl = document.getElementById("confirmationDetails");
+
+    const adminLockBox = document.getElementById("adminLockBox");
+    const adminPanel = document.getElementById("adminPanel");
+    const adminPinInput = document.getElementById("adminPinInput");
+    const unlockAdminBtn = document.getElementById("unlockAdminBtn");
+    const lockAdminBtn = document.getElementById("lockAdminBtn");
+    const clearHistoryBtn = document.getElementById("clearHistoryBtn");
+    const resetMenuBtn = document.getElementById("resetMenuBtn");
+    const pinErrorEl = document.getElementById("pinError");
+
+    const newItemNameEnInput = document.getElementById("newItemNameEn");
+    const newItemNameAmInput = document.getElementById("newItemNameAm");
+    const newItemPriceInput = document.getElementById("newItemPrice");
+    const newItemPhotoFileInput = document.getElementById("newItemPhotoFile");
+    const newItemPhotoUrlInput = document.getElementById("newItemPhotoUrl");
+    const addMenuItemBtn = document.getElementById("addMenuItemBtn");
+    const adminMenuListEl = document.getElementById("adminMenuList");
+
+    const adminCurrentOrderEl = document.getElementById("adminCurrentOrder");
+    const adminTotalEl = document.getElementById("adminTotal");
+    const orderStatusSelect = document.getElementById("orderStatusSelect");
+    const statusDisplayEl = document.getElementById("statusDisplay");
+    const orderHistoryListEl = document.getElementById("orderHistoryList");
+
+    const langAmBtn = document.getElementById("langAmBtn");
+    const langEnBtn = document.getElementById("langEnBtn");
+
+    function t(key) {
+      return I18N[currentLang][key] ?? I18N.en[key] ?? key;
+    }
+
+    function formatStatus(statusKey) {
+      return I18N[currentLang].statuses[statusKey] || statusKey;
+    }
+
+    function getItemLabel(item) {
+      if (currentLang === "am") {
+        return item.nameAm && item.nameAm.trim() ? item.nameAm.trim() : item.nameEn;
+      }
+      return item.nameEn && item.nameEn.trim() ? item.nameEn.trim() : item.nameAm;
+    }
+
+    function getFallbackPhoto(item) {
+      const label = (item.nameEn || item.nameAm || "FOOD").slice(0, 8).toUpperCase();
+      return createPlaceholderPhoto(label, "#16422d");
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function readImageFileAsDataUrl(file) {
+      return new Promise((resolve, reject) => {
+        if (!file) {
+          resolve(null);
+          return;
+        }
+        const reader = new FileReader();
+        reader.onload = () => {
+          const img = new Image();
+          img.onload = () => {
+            const canvas = document.createElement("canvas");
+            const maxSize = 320;
+            let w = img.width;
+            let h = img.height;
+            if (w > h && w > maxSize) {
+              h = Math.round((h * maxSize) / w);
+              w = maxSize;
+            } else if (h >= w && h > maxSize) {
+              w = Math.round((w * maxSize) / h);
+              h = maxSize;
+            }
+            canvas.width = w;
+            canvas.height = h;
+            const ctx = canvas.getContext("2d");
+            ctx.drawImage(img, 0, 0, w, h);
+            resolve(canvas.toDataURL("image/jpeg", 0.75));
+          };
+          img.onerror = () => resolve(reader.result);
+          img.src = reader.result;
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function loadMenu() {
+      try {
+        const raw = localStorage.getItem(MENU_STORAGE_KEY);
+        menuItems = raw ? JSON.parse(raw) : JSON.parse(JSON.stringify(DEFAULT_MENU));
+        if (!Array.isArray(menuItems) || menuItems.length === 0) {
+          menuItems = JSON.parse(JSON.stringify(DEFAULT_MENU));
+        }
+      } catch (e) {
+        menuItems = JSON.parse(JSON.stringify(DEFAULT_MENU));
+      }
+    }
+
+    function saveMenu() {
+      try {
+        localStorage.setItem(MENU_STORAGE_KEY, JSON.stringify(menuItems));
+      } catch (e) {
+        alert("Storage is full. Try a smaller photo or URL.");
+      }
+    }
+
+    function loadOrders() {
+      try {
+        const raw = localStorage.getItem(ORDERS_STORAGE_KEY);
+        orders = raw ? JSON.parse(raw) : [];
+        if (!Array.isArray(orders)) orders = [];
+      } catch (e) {
+        orders = [];
+      }
+      activeOrderId = orders.length > 0 ? orders[0].id : null;
+    }
+
+    function saveOrders() {
+      localStorage.setItem(ORDERS_STORAGE_KEY, JSON.stringify(orders));
+    }
+
+    function getActiveOrder() {
+      return orders.find((o) => o.id === activeOrderId) || orders[0] || null;
+    }
+
+    function getSelectedOrderDraft() {
+      const items = [];
+      let total = 0;
+
+      menuItems.forEach((item) => {
+        const state = draftSelections[item.id] || { checked: false, qty: 1 };
+        let qty = parseInt(state.qty, 10);
+        if (isNaN(qty) || qty < 1) {
+          qty = 1;
+          state.qty = 1;
+        }
+
+        if (state.checked) {
+          const subtotal = item.price * qty;
+          total += subtotal;
+          items.push({
+            id: item.id,
+            nameEn: item.nameEn,
+            nameAm: item.nameAm,
+            displayName: getItemLabel(item),
+            price: item.price,
+            qty,
+            subtotal
+          });
+        }
+      });
+
+      return {
+        items,
+        total,
+        customer: {
+          name: customerNameInput.value.trim(),
+          phone: customerPhoneInput.value.trim(),
+          address: customerAddressInput.value.trim()
+        }
+      };
+    }
+
+    function updateLiveTotal() {
+      const { total } = getSelectedOrderDraft();
+      liveTotalEl.textContent = `${t("totalPrefix")} ${total} ${t("birr")}`;
+    }
+
+    function renderMenu() {
+      menuListContainer.innerHTML = "";
+
+      menuItems.forEach((item) => {
+        if (!draftSelections[item.id]) {
+          draftSelections[item.id] = { checked: false, qty: 1 };
+        }
+        const state = draftSelections[item.id];
+
+        const row = document.createElement("div");
+        row.className = "menu-item";
+
+        const label = document.createElement("label");
+        label.className = "menu-left";
+
+        const checkbox = document.createElement("input");
+        checkbox.type = "checkbox";
+        checkbox.checked = Boolean(state.checked);
+
+        const img = document.createElement("img");
+        img.className = "food-thumb";
+        img.src = item.photo || getFallbackPhoto(item);
+        img.alt = getItemLabel(item);
+        img.onerror = () => {
+          img.src = getFallbackPhoto(item);
+        };
+
+        const textSpan = document.createElement("span");
+        textSpan.textContent = `${getItemLabel(item)} - ${item.price} ${t("birr")}`;
+
+        const qtyInput = document.createElement("input");
+        qtyInput.type = "number";
+        qtyInput.className = "qty-input";
+        qtyInput.min = "1";
+        qtyInput.value = state.qty || 1;
+
+        checkbox.addEventListener("change", () => {
+          draftSelections[item.id].checked = checkbox.checked;
+          updateLiveTotal();
+        });
+
+        qtyInput.addEventListener("input", () => {
+          let val = parseInt(qtyInput.value, 10);
+          if (isNaN(val) || val < 1) {
+            val = 1;
+          }
+          draftSelections[item.id].qty = val;
+          updateLiveTotal();
+        });
+
+        qtyInput.addEventListener("blur", () => {
+          let val = parseInt(qtyInput.value, 10);
+          if (isNaN(val) || val < 1) {
+            val = 1;
+          }
+          qtyInput.value = val;
+          draftSelections[item.id].qty = val;
+          updateLiveTotal();
+        });
+
+        label.appendChild(checkbox);
+        label.appendChild(img);
+        label.appendChild(textSpan);
+        row.appendChild(label);
+        row.appendChild(qtyInput);
+        menuListContainer.appendChild(row);
+      });
+
+      updateLiveTotal();
+    }
+
+    function renderAdminMenuManager() {
+      adminMenuListEl.innerHTML = "";
+
+      menuItems.forEach((item) => {
+        const row = document.createElement("div");
+        row.className = "admin-menu-row";
+
+        const top = document.createElement("div");
+        top.className = "admin-menu-top";
+
+        const infoWrap = document.createElement("div");
+        infoWrap.className = "admin-menu-info";
+
+        const thumb = document.createElement("img");
+        thumb.className = "admin-thumb";
+        thumb.src = item.photo || getFallbackPhoto(item);
+        thumb.alt = getItemLabel(item);
+        thumb.onerror = () => {
+          thumb.src = getFallbackPhoto(item);
+        };
+
+        const info = document.createElement("div");
+        info.innerHTML = `<strong>${escapeHtml(item.nameAm || item.nameEn)}</strong> / ${escapeHtml(item.nameEn || item.nameAm)} — <strong>${item.price} ${t("birr")}</strong>`;
+
+        infoWrap.appendChild(thumb);
+        infoWrap.appendChild(info);
+
+        const actions = document.createElement("div");
+        actions.className = "btn-row";
+        actions.style.marginTop = "0";
+
+        const editBtn = document.createElement("button");
+        editBtn.type = "button";
+        editBtn.className = "edit-btn small-btn";
+        editBtn.textContent = t("editItemBtn");
+        editBtn.addEventListener("click", () => {
+          editingItemId = editingItemId === item.id ? null : item.id;
+          renderAdminMenuManager();
+        });
+
+        const delBtn = document.createElement("button");
+        delBtn.type = "button";
+        delBtn.className = "secondary small-btn";
+        delBtn.textContent = t("deleteItemBtn");
+        delBtn.addEventListener("click", () => {
+          if (editingItemId === item.id) editingItemId = null;
+          menuItems = menuItems.filter((m) => m.id !== item.id);
+          delete draftSelections[item.id];
+          saveMenu();
+          renderMenu();
+          renderAdminMenuManager();
+        });
+
+        actions.appendChild(editBtn);
+        actions.appendChild(delBtn);
+
+        top.appendChild(infoWrap);
+        top.appendChild(actions);
+        row.appendChild(top);
+
+        if (editingItemId === item.id) {
+          const editBox = document.createElement("div");
+          editBox.className = "edit-box";
+
+          const grid = document.createElement("div");
+          grid.className = "grid-2";
+
+          const enGroup = document.createElement("div");
+          enGroup.className = "form-group";
+          enGroup.innerHTML = `<label>${escapeHtml(t("newItemNameEnLabel"))}</label>`;
+          const enInput = document.createElement("input");
+          enInput.type = "text";
+          enInput.value = item.nameEn || "";
+          enGroup.appendChild(enInput);
+
+          const amGroup = document.createElement("div");
+          amGroup.className = "form-group";
+          amGroup.innerHTML = `<label>${escapeHtml(t("newItemNameAmLabel"))}</label>`;
+          const amInput = document.createElement("input");
+          amInput.type = "text";
+          amInput.value = item.nameAm || "";
+          amGroup.appendChild(amInput);
+
+          grid.appendChild(enGroup);
+          grid.appendChild(amGroup);
+
+          const grid2 = document.createElement("div");
+          grid2.className = "grid-2";
+
+          const priceGroup = document.createElement("div");
+          priceGroup.className = "form-group";
+          priceGroup.innerHTML = `<label>${escapeHtml(t("newItemPriceLabel"))}</label>`;
+          const priceInput = document.createElement("input");
+          priceInput.type = "number";
+          priceInput.min = "1";
+          priceInput.value = item.price;
+          priceGroup.appendChild(priceInput);
+
+          const fileGroup = document.createElement("div");
+          fileGroup.className = "form-group";
+          fileGroup.innerHTML = `<label>${escapeHtml(t("photoFileLabel"))}</label>`;
+          const fileInput = document.createElement("input");
+          fileInput.type = "file";
+          fileInput.accept = "image/*";
+          fileGroup.appendChild(fileInput);
+
+          grid2.appendChild(priceGroup);
+          grid2.appendChild(fileGroup);
+
+          const urlGroup = document.createElement("div");
+          urlGroup.className = "form-group";
+          urlGroup.innerHTML = `<label>${escapeHtml(t("photoUrlLabel"))}</label>`;
+          const urlInput = document.createElement("input");
+          urlInput.type = "text";
+          urlInput.value = item.photo && !item.photo.startsWith("data:") ? item.photo : "";
+          urlInput.placeholder = "https://...";
+          urlGroup.appendChild(urlInput);
+
+          const editBtnRow = document.createElement("div");
+          editBtnRow.className = "btn-row";
+
+          const saveBtn = document.createElement("button");
+          saveBtn.type = "button";
+          saveBtn.className = "small-btn";
+          saveBtn.textContent = t("saveEditBtn");
+          saveBtn.addEventListener("click", async () => {
+            const updatedEn = enInput.value.trim();
+            const updatedAm = amInput.value.trim();
+            const updatedPrice = Number(priceInput.value);
+
+            if ((!updatedEn && !updatedAm) || isNaN(updatedPrice) || updatedPrice <= 0) {
+              alert(t("alertValidItem"));
+              return;
+            }
+
+            let updatedPhoto = item.photo;
+            const file = fileInput.files && fileInput.files[0];
+            const urlVal = urlInput.value.trim();
+
+            if (file) {
+              updatedPhoto = await readImageFileAsDataUrl(file);
+            } else if (urlVal) {
+              updatedPhoto = urlVal;
+            }
+
+            item.nameEn = updatedEn || updatedAm;
+            item.nameAm = updatedAm || updatedEn;
+            item.price = Math.round(updatedPrice);
+            item.photo = updatedPhoto;
+            editingItemId = null;
+
+            saveMenu();
+            renderMenu();
+            renderAdminMenuManager();
+          });
+
+          const cancelBtn = document.createElement("button");
+          cancelBtn.type = "button";
+          cancelBtn.className = "muted small-btn";
+          cancelBtn.textContent = t("cancelEditBtn");
+          cancelBtn.addEventListener("click", () => {
+            editingItemId = null;
+            renderAdminMenuManager();
+          });
+
+          editBtnRow.appendChild(saveBtn);
+          editBtnRow.appendChild(cancelBtn);
+
+          editBox.appendChild(grid);
+          editBox.appendChild(grid2);
+          editBox.appendChild(urlGroup);
+          editBox.appendChild(editBtnRow);
+          row.appendChild(editBox);
+        }
+
+        adminMenuListEl.appendChild(row);
+      });
+    }
+
+    function renderOrderSummary(container, order, emptyText) {
+      if (!order || !order.items || order.items.length === 0) {
+        container.textContent = emptyText;
+        return;
+      }
+
+      container.innerHTML = "";
+      const ul = document.createElement("ul");
+      ul.className = "order-list";
+
+      order.items.forEach((item) => {
+        const name = currentLang === "am"
+          ? (item.nameAm || item.displayName || item.nameEn)
+          : (item.nameEn || item.displayName || item.nameAm);
+        const li = document.createElement("li");
+        li.textContent = `${name} × ${item.qty} = ${item.subtotal} ${t("birr")}`;
+        ul.appendChild(li);
+      });
+      container.appendChild(ul);
+
+      const meta = document.createElement("div");
+      meta.className = "customer-meta";
+      meta.innerHTML = `
+        <strong>${t("orderIdLabel")}:</strong> #${escapeHtml(order.id)}<br />
+        <strong>${t("customerLabel")}:</strong> ${escapeHtml(order.customer.name || t("notProvided"))}<br />
+        <strong>${t("phoneShortLabel")}:</strong> ${escapeHtml(order.customer.phone || t("notProvided"))}<br />
+        <strong>${t("addressShortLabel")}:</strong> ${escapeHtml(order.customer.address || t("notProvided"))}<br />
+        <strong>${t("timeLabel")}:</strong> ${escapeHtml(order.createdAt)}
+      `;
+      container.appendChild(meta);
+    }
+
+    function renderHistory() {
+      if (orders.length === 0) {
+        orderHistoryListEl.textContent = t("noHistoryYet");
+        return;
+      }
+
+      orderHistoryListEl.innerHTML = "";
+
+      orders.forEach((order) => {
+        const div = document.createElement("div");
+        div.className = "history-item";
+
+        const itemsText = order.items
+          .map((i) => {
+            const label = currentLang === "am"
+              ? (i.nameAm || i.displayName || i.nameEn)
+              : (i.nameEn || i.displayName || i.nameAm);
+            return `${label} ×${i.qty} (${i.subtotal} ${t("birr")})`;
+          })
+          .join(", ");
+
+        div.innerHTML = `
+          <div class="history-top">
+            <strong>#${escapeHtml(order.id)} · ${escapeHtml(order.customer.name || t("customerLabel"))}</strong>
+            <span class="status-badge" style="margin-top:0;">${escapeHtml(formatStatus(order.status))}</span>
+          </div>
+          <div><strong>${t("itemsLabel")}:</strong> ${escapeHtml(itemsText)}</div>
+          <div><strong>${t("totalPrefix")}</strong> ${order.total} ${t("birr")} · <strong>${t("phoneShortLabel")}:</strong> ${escapeHtml(order.customer.phone || "N/A")}</div>
+          <div><strong>${t("addressShortLabel")}:</strong> ${escapeHtml(order.customer.address || "N/A")}</div>
+          <div style="font-size:12px; color:#667085; margin-top:4px;">${escapeHtml(order.createdAt)}</div>
+        `;
+
+        const btnRow = document.createElement("div");
+        btnRow.className = "btn-row";
+
+        const selectBtn = document.createElement("button");
+        selectBtn.type = "button";
+        selectBtn.textContent = t("manageThisOrderBtn");
+        selectBtn.addEventListener("click", () => {
+          activeOrderId = order.id;
+          syncAllViews();
+        });
+
+        btnRow.appendChild(selectBtn);
+        div.appendChild(btnRow);
+        orderHistoryListEl.appendChild(div);
+      });
+    }
+
+    function syncAllViews() {
+      const current = getActiveOrder();
+
+      if (!current) {
+        confirmationDetailsEl.textContent = t("emptyConfirmation");
+        adminCurrentOrderEl.textContent = t("noOrderYet");
+        adminTotalEl.textContent = `${t("totalPrefix")} 0 ${t("birr")}`;
+        orderStatusSelect.value = "Pending";
+        statusDisplayEl.textContent = `${t("statusPrefix")} ${formatStatus("Pending")}`;
+      } else {
+        activeOrderId = current.id;
+        renderOrderSummary(confirmationDetailsEl, current, t("emptyConfirmation"));
+        const statusLine = document.createElement("div");
+        statusLine.style.marginTop = "10px";
+        statusLine.innerHTML = `<strong>${t("confirmedTotalPrefix")} ${current.total} ${t("birr")}</strong> · <span>${t("statusPrefix")} ${escapeHtml(formatStatus(current.status))}</span>`;
+        confirmationDetailsEl.appendChild(statusLine);
+
+        renderOrderSummary(adminCurrentOrderEl, current, t("noOrderYet"));
+        adminTotalEl.textContent = `${t("totalPrefix")} ${current.total} ${t("birr")}`;
+        orderStatusSelect.value = current.status;
+        statusDisplayEl.textContent = `${t("statusPrefix")} ${formatStatus(current.status)}`;
+      }
+
+      renderHistory();
+    }
+
+    function applyLanguage(lang) {
+      currentLang = lang === "en" ? "en" : "am";
+      document.documentElement.lang = currentLang;
+      localStorage.setItem(LANG_STORAGE_KEY, currentLang);
+
+      langAmBtn.classList.toggle("active", currentLang === "am");
+      langEnBtn.classList.toggle("active", currentLang === "en");
+
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const key = el.getAttribute("data-i18n");
+        el.textContent = t(key);
+      });
+
+      document.getElementById("pinPromptText").textContent = t("pinPrompt");
+      customerNameInput.placeholder = t("namePlaceholder");
+      customerPhoneInput.placeholder = t("phonePlaceholder");
+      customerAddressInput.placeholder = t("addressPlaceholder");
+      adminPinInput.placeholder = t("pinPlaceholder");
+
+      Array.from(orderStatusSelect.options).forEach((opt) => {
+        opt.textContent = formatStatus(opt.value);
+      });
+
+      renderMenu();
+      renderAdminMenuManager();
+      syncAllViews();
+    }
+
+    function setAdminUnlocked(unlocked) {
+      if (unlocked) {
+        adminLockBox.classList.add("hidden");
+        adminPanel.classList.remove("hidden");
+        pinErrorEl.textContent = "";
+        sessionStorage.setItem(ADMIN_UNLOCKED_KEY, "1");
+      } else {
+        adminPanel.classList.add("hidden");
+        adminLockBox.classList.remove("hidden");
+        adminPinInput.value = "";
+        sessionStorage.removeItem(ADMIN_UNLOCKED_KEY);
+      }
+    }
+
+    langAmBtn.addEventListener("click", () => applyLanguage("am"));
+    langEnBtn.addEventListener("click", () => applyLanguage("en"));
+
+    unlockAdminBtn.addEventListener("click", () => {
+      if (adminPinInput.value.trim() === ADMIN_PIN) {
+        setAdminUnlocked(true);
+      } else {
+        pinErrorEl.textContent = t("wrongPin");
+      }
+    });
+
+    adminPinInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") {
+        unlockAdminBtn.click();
+      }
+    });
+
+    lockAdminBtn.addEventListener("click", () => {
+      setAdminUnlocked(false);
+    });
+
+    addMenuItemBtn.addEventListener("click", async () => {
+      const nameEn = newItemNameEnInput.value.trim();
+      const nameAm = newItemNameAmInput.value.trim();
+      const price = Number(newItemPriceInput.value);
+
+      if ((!nameEn && !nameAm) || isNaN(price) || price <= 0) {
+        alert(t("alertValidItem"));
+        return;
+      }
+
+      let photoData = "";
+      const file = newItemPhotoFileInput.files && newItemPhotoFileInput.files[0];
+      const urlVal = newItemPhotoUrlInput.value.trim();
+
+      if (file) {
+        photoData = await readImageFileAsDataUrl(file);
+      } else if (urlVal) {
+        photoData = urlVal;
+      } else {
+        photoData = createPlaceholderPhoto((nameEn || nameAm).slice(0, 8).toUpperCase(), "#16422d");
+      }
+
+      const newId = "m_" + Date.now();
+      menuItems.push({
+        id: newId,
+        nameEn: nameEn || nameAm,
+        nameAm: nameAm || nameEn,
+        price: Math.round(price),
+        photo: photoData
+      });
+
+      newItemNameEnInput.value = "";
+      newItemNameAmInput.value = "";
+      newItemPriceInput.value = "";
+      newItemPhotoFileInput.value = "";
+      newItemPhotoUrlInput.value = "";
+
+      saveMenu();
+      renderMenu();
+      renderAdminMenuManager();
+    });
+
+    resetMenuBtn.addEventListener("click", () => {
+      editingItemId = null;
+      menuItems = JSON.parse(JSON.stringify(DEFAULT_MENU));
+      saveMenu();
+      renderMenu();
+      renderAdminMenuManager();
+    });
+
+    confirmOrderBtn.addEventListener("click", () => {
+      const draft = getSelectedOrderDraft();
+
+      if (draft.items.length === 0) {
+        alert(t("alertSelectItem"));
+        return;
+      }
+      if (!draft.customer.name || !draft.customer.phone) {
+        alert(t("alertCustomerInfo"));
+        return;
+      }
+
+      const newOrder = {
+        id: String(Date.now()).slice(-6),
+        items: draft.items,
+        total: draft.total,
+        customer: draft.customer,
+        status: "Pending",
+        createdAt: new Date().toLocaleString()
+      };
+
+      orders.unshift(newOrder);
+      activeOrderId = newOrder.id;
+      saveOrders();
+      syncAllViews();
+    });
+
+    whatsappBtn.addEventListener("click", () => {
+      const draft = getSelectedOrderDraft();
+
+      if (draft.items.length === 0) {
+        alert(t("alertSelectItem"));
+        return;
+      }
+
+      const lines = [
+        "Hello ABDETA Restaurant, I would like to place an order:",
+        "",
+        ...draft.items.map((i) => `- ${i.nameEn} (${i.nameAm}) x${i.qty} (${i.subtotal} Birr)`),
+        "",
+        `Total: ${draft.total} Birr`,
+        `Name: ${draft.customer.name || "N/A"}`,
+        `Phone: ${draft.customer.phone || "N/A"}`,
+        `Address/Table: ${draft.customer.address || "N/A"}`
+      ];
+
+      const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(lines.join("\n"))}`;
+      window.open(url, "_blank", "noopener,noreferrer");
+    });
+
+    orderStatusSelect.addEventListener("change", () => {
+      const current = getActiveOrder();
+      const newStatus = orderStatusSelect.value;
+      statusDisplayEl.textContent = `${t("statusPrefix")} ${formatStatus(newStatus)}`;
+
+      if (current) {
+        current.status = newStatus;
+        saveOrders();
+        syncAllViews();
+      }
+    });
+
+    clearHistoryBtn.addEventListener("click", () => {
+      orders = [];
+      activeOrderId = null;
+      saveOrders();
+      syncAllViews();
+    });
+
+    loadMenu();
+    loadOrders();
+    applyLanguage(currentLang);
+    setAdminUnlocked(sessionStorage.getItem(ADMIN_UNLOCKED_KEY) === "1");
+  </script>
+</body>
+</html>
